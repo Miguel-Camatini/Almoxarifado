@@ -1,4 +1,8 @@
-﻿public class DatabaseHelper
+﻿using MySql.Data.MySqlClient;
+using System.Windows.Forms;
+using System;
+using System.Collections.Generic;
+public class DatabaseHelper
 {
     private static string connectionString = "server=localhost;database=salas_e_almoxarifado;uid=root;pwd=;";
 

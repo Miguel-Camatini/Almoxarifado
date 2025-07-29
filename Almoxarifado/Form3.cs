@@ -39,7 +39,7 @@ namespace Almoxarifado
         private void btnCadastrar_Click(object sender, EventArgs e)
         {
             label10.Visible = false;
-            Erros();
+            
             if (txtSenha.Text.Trim() != txtConfSenha.Text.Trim())
             {
                 label9.Visible = true;
@@ -80,12 +80,24 @@ namespace Almoxarifado
                 label6.Text = "O nome não pode estar vazio";
                 return false; 
             }
+            else if (nome.Length < 8)
+            {
+                label6.Visible = true;
+                label6.Text = "A senha tem que ter ao menos 8 letras";
+                return false;
+            }
+            else if (nome.Length < 256)
+            {
+                label6.Visible = true;
+                label6.Text = "A senha não pode ultrapassar 255 caracteres";
+                return false;
+            }
             else if (nome.Contains("=")) 
             {  
                 label6.Visible = true;
                 label6.Text = "O nome não pode conter o caractere '='";
                 return false; 
-            }
+            }//
             else 
             {  
                 label6.Visible = false;
@@ -100,7 +112,7 @@ namespace Almoxarifado
                 label8.Text = "A senha não pode ser vazia";
                 return false;
             }
-            else if (!senha.Contains("="))
+            else if (senha.Contains("="))
             {
                 label8.Visible = true;
                 label8.Text = "A senha não pode conter o caractere '='";
@@ -116,20 +128,20 @@ namespace Almoxarifado
         {
             if (string.IsNullOrWhiteSpace(email))
             {
-                label7.Visible = true;
                 label7.Text = "O e-mail não pode estar vazio";
+                label7.Visible = true;
                 return false;
             }
             else if (email.Contains('@') && (email.EndsWith(".com") || email.EndsWith(".br") || email.EndsWith(".gov") || email.EndsWith(".pr") || email.EndsWith(".org")) && email == email.Replace(" ", "") && !email.StartsWith("@"))
             {
-                label7.Visible = true;
-                label7.Text = "Formato de email inválido";
+                label7.Visible = false;
                 return true;
 
             }
             else
             {
-                label7.Visible = false;
+                label7.Text = "Formato de email inválido";
+                label7.Visible = true;
                 return false;
             }
         }
@@ -139,13 +151,6 @@ namespace Almoxarifado
             txtNome.Text = "";
             txtSenha.Text = "";
             txtConfSenha.Text = "";
-        }
-        private void Erros()
-        {
-            label6.Visible = !ValidarNome(txtNome.Text);
-            label7.Visible = !ValidarEmail(txtEmail.Text);
-            label8.Visible = !ValidarSenha(txtSenha.Text);
-            label9.Visible = txtSenha.Text != txtConfSenha.Text || txtSenha.Text == "" || txtSenha.Text == null ? true : false;
         }
         private void Form3_FormClosed(object sender, FormClosedEventArgs e)
         {
