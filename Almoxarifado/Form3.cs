@@ -48,7 +48,11 @@ namespace Almoxarifado
             {
                 label9.Visible= false;
             }
-            if (ValidarNome(txtNome.Text.Trim()) && ValidarSenha(txtSenha.Text.Trim()) && ValidarEmail(txtEmail.Text.Trim()) && txtSenha.Text.Trim() == txtConfSenha.Text.Trim())
+            bool nomeCerto = ValidarNome(txtNome.Text.Trim());
+            bool senhaCerta = ValidarSenha(txtSenha.Text.Trim());
+            bool emailCerto = ValidarEmail(txtEmail.Text.Trim());
+
+            if ( txtSenha.Text.Trim() == txtConfSenha.Text.Trim() && nomeCerto && senhaCerta && emailCerto)
             {
                 switch (EmailExiste(txtEmail.Text.Replace(" ", "")))
                 {
@@ -80,18 +84,7 @@ namespace Almoxarifado
                 label6.Text = "O nome não pode estar vazio";
                 return false; 
             }
-            else if (nome.Length < 8)
-            {
-                label6.Visible = true;
-                label6.Text = "A senha tem que ter ao menos 8 letras";
-                return false;
-            }
-            else if (nome.Length < 256)
-            {
-                label6.Visible = true;
-                label6.Text = "A senha não pode ultrapassar 255 caracteres";
-                return false;
-            }
+            
             else if (nome.Contains("=")) 
             {  
                 label6.Visible = true;
@@ -110,6 +103,18 @@ namespace Almoxarifado
             {
                 label8.Visible = true;
                 label8.Text = "A senha não pode ser vazia";
+                return false;
+            }
+            else if (senha.Length < 8)
+            {
+                label6.Visible = true;
+                label6.Text = "A senha tem que ter ao menos 8 letras";
+                return false;
+            }
+            else if (senha.Length > 255)
+            {
+                label8.Visible = true;
+                label8.Text = "A senha não pode ultrapassar 255 caracteres";
                 return false;
             }
             else if (senha.Contains("="))
