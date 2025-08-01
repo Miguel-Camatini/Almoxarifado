@@ -58,14 +58,14 @@ namespace Almoxarifado
                 {
                     case 1:
                         Usuario novoUsuario = new Usuario(
+                            0,
                             txtNome.Text,
                             txtEmail.Text,
                             BCrypt.Net.BCrypt.HashPassword(txtSenha.Text)
                         );
-                        Usuario.Logar(novoUsuario);
                         AddBancoDeDados(novoUsuario);
-                        Form2 formCadastro = new Form2();
-                        formCadastro.Show();
+                        Form1 formLogar = new Form1();
+                        formLogar.Show();
                         this.Hide();
                         Limpar();
                         break;
@@ -107,8 +107,8 @@ namespace Almoxarifado
             }
             else if (senha.Length < 8)
             {
-                label6.Visible = true;
-                label6.Text = "A senha tem que ter ao menos 8 letras";
+                label8.Visible = true;
+                label8.Text = "A senha tem que ter ao menos 8 letras";
                 return false;
             }
             else if (senha.Length > 255)

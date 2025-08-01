@@ -39,11 +39,13 @@ namespace Almoxarifado
 
                 if (sucesso)
                 {
+                    (int id, string nome) = DatabaseHelper.ObterDadosUsuario(txtEmail.Text.Trim());
                     Usuario usuarioLogado = new Usuario
                     (
+                        id,
+                        nome,
                         txtEmail.Text,
-                        txtEmail.Text,
-                        BCrypt.Net.BCrypt.HashPassword(txtSenha.Text)
+                        BCrypt.Net.BCrypt.HashPassword(txtSenha.Text.Trim())
                     );
                     Usuario.Logar(usuarioLogado);
 

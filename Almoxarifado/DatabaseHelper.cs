@@ -187,4 +187,36 @@ public class DatabaseHelper
             return command.ExecuteNonQuery() > 0;
         }
     }
+
+    public static (int id, string nome) ObterDadosUsuario(string email)
+    {
+        using (MySqlConnection connection = new MySqlConnection(connectionString))
+        {
+            string query = "SELECT id, nome FROM usuarios WHERE email = @email";
+            try
+            {
+                connection.Open();
+                using (MySqlCommand command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@email", email);
+                    using (MySqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            int id = reader.IsDBNull(reader.GetOrdinal("id")) ? -1 : reader.GetInt32("id");
+                            string nome = reader.IsDBNull(reader.GetOrdinal("nome")) ? "Desconhecido" : reader.GetString("nome");
+                            return (id, nome);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erro ao buscar usuário: {ex.Message}");
+            }
+
+            MessageBox.Show("Usuário não encontrado.");
+            return (-1, "Desconhecido"); // Retorno padrão quando não encontra
+        }
+    }
 }

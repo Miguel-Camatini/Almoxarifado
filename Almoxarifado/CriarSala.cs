@@ -9,7 +9,6 @@ namespace Almoxarifado
     {
         private string connectionString = "server=localhost;database=salas_e_almoxarifado;uid=root;pwd=;";
 
-        private List<Item> itens = new List<Item>();
         public event Action<string> SalaCriada;
         public event Action Cancelado;
 
@@ -21,17 +20,31 @@ namespace Almoxarifado
         }
         private bool ValidarNome(string nome)
         {
-            return (!string.IsNullOrEmpty(nome) && nome != "") ? true : false;
+            if ((string.IsNullOrWhiteSpace(nome)))
+            {
+                MessageBox.Show(
+                    "O Nome/Fornecedor não podem estar vazios",  // Mensagem
+                    "Aviso",                                    // Título
+                    MessageBoxButtons.OK,                       // Botão OK
+                    MessageBoxIcon.Warning                      // Ícone de aviso
+                );
+                return false;
+            }else if (nome.Contains("="))
+            {
+                MessageBox.Show(
+                    "O Nome/Fornecedor não podem ter o caractere '='",  // Mensagem
+                    "Aviso",                                    // Título
+                    MessageBoxButtons.OK,                       // Botão OK
+                    MessageBoxIcon.Warning                      // Ícone de aviso
+                );
+                return false;
+            }
+            return true;
         }
 
         private bool ValidarQuant(string quantidade)
         {
             return int.TryParse(quantidade, out _) ? true : false;
-        }
-
-        private bool ValidarItens(string nome, string fornecedor)
-        {
-            return (ValidarNome(nome) && ValidarNome(fornecedor)) ? true : false;
         }
 
         private void txtNomeSala_TextChanged(object sender, EventArgs e)

@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using System.Collections.Generic;
 using System;
+using Org.BouncyCastle.Asn1.X509;
 
 namespace Almoxarifado
 {
@@ -11,8 +12,7 @@ namespace Almoxarifado
         public int Id { get; set; }
         public string Nome { get; set; }
         public string Localizacao { get; set; }
-
-        public List<Item> Items { get; set; } = new List<Item>();
+        public int IdCriador { get; set; }
 
         public int Capacidade
         {
@@ -27,28 +27,17 @@ namespace Almoxarifado
             Capacidade = 1;
         }
 
-        public Sala(int id, string nome, string localizacao, int capacidadePessoas) : this()
+        public Sala(int id, string nome, string localizacao, int capacidadePessoas, int idCriador) : this()
         {
             Id = id;
             Nome = nome;
             Localizacao = localizacao;
             Capacidade = capacidadePessoas;
+            IdCriador = idCriador;
         }
 
 
-        public void AdicionarItem(Item item)
-        {
-            if (item == null)
-                throw new ArgumentNullException(nameof(item), "Item não pode ser nulo");
-
-            Items.Add(item);
-        }
-
-        public bool RemoverItem(int itemId)
-        {
-            var item = Items.FirstOrDefault(i => i.Id == itemId);
-            return item != null && Items.Remove(item);
-        }
+       
 
 
     }
