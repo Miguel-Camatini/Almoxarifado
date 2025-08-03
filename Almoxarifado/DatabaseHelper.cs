@@ -2,6 +2,7 @@
 using System.Windows.Forms;
 using System;
 using System.Collections.Generic;
+using Almoxarifado;
 public class DatabaseHelper
 {
     private static string connectionString = "server=localhost;database=salas_e_almoxarifado;uid=root;pwd=;";
@@ -12,12 +13,18 @@ public class DatabaseHelper
 
         using (MySqlConnection connection = new MySqlConnection(connectionString))
         {
-            string query = "SELECT Nome FROM Salas ORDER BY Nome";
+            int idUsuario = Usuario.idUsuario();
+
+            string query = "SELECT Nome FROM Salas WHERE IdCriador = @idCriador ORDER BY Nome";
+
             try
             {
                 connection.Open();
                 using (MySqlCommand command = new MySqlCommand(query, connection))
                 {
+                    // Adiciona o parâmetro de forma segura
+                    command.Parameters.AddWithValue("@idCriador", idUsuario);
+
                     using (MySqlDataReader reader = command.ExecuteReader())
                     {
                         while (reader.Read())

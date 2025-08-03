@@ -32,5 +32,15 @@
         {
             usuarioLogado = user;
         }
+
+        public static void Deslogar()
+        {
+            usuarioLogado = null;
+        }
+
+        public static int idUsuario()
+        {
+            return usuarioLogado.Id;
+        }
     }
 }

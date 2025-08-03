@@ -25,6 +25,7 @@ namespace Almoxarifado
             Nome = string.Empty;
             Localizacao = string.Empty;
             Capacidade = 1;
+            IdCriador = -1; // Valor padrão para indicar que não há criador definido
         }
 
         public Sala(int id, string nome, string localizacao, int capacidadePessoas, int idCriador) : this()

@@ -6,40 +6,46 @@ namespace Almoxarifado
 {
     public partial class DashboardUC : UserControl
     {
-        public DashboardUC(string nomeSala, string localizacao, int capacidade, int agendamentosHoje, int idSala)
+        public DashboardUC(string nomeSala, string localizacao, int capacidade, int idSala)
         {
             InitializeComponent();
             this.Dock = DockStyle.Fill;
-            // Preenche os dados nos controles do Designer
+
             lblNomeSala.Text = nomeSala;
             lblLocalizacao.Text = $"📍 {localizacao}";
             lblCapacidade.Text = $"👥 Capacidade: {capacidade}";
-            lblAgendamentos.Text = $"📅 Agendamentos hoje: {agendamentosHoje}";
 
-            // Configura eventos dos botões
-            btnAgendar.Click += (sender, e) =>
-            {                // Limpa o painel de conteúdo e adiciona o UserControl de agendamento
-                panelConteudo.Controls.Clear();
-                panelConteudo.Controls.Add(new AgendarSalaUC());
-            };
-
-            btnItens.Click += (sender, e) =>
-            {
-                panelConteudo.Controls.Clear();
-                panelConteudo.Controls.Add(new ItensSalaUC(idSala));
-            };
-
-            // Efeitos hover nos botões
-            btnAgendar.MouseEnter += (s, e) => btnAgendar.BackColor = Color.FromArgb(90, 150, 200);
-            btnAgendar.MouseLeave += (s, e) => btnAgendar.BackColor = Color.FromArgb(70, 130, 180);
-
-            btnItens.MouseEnter += (s, e) => btnItens.BackColor = Color.FromArgb(54, 159, 54);
-            btnItens.MouseLeave += (s, e) => btnItens.BackColor = Color.FromArgb(34, 139, 34);
+            panelConteudo.Controls.Clear();
+            panelConteudo.Controls.Add(new ItensSalaUC(idSala));
+            
         }
 
         private void lblCapacidade_Click(object sender, System.EventArgs e)
         {
 
+        }
+
+        private void lblMensagemInicial_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+                 "Deseja realmente deslogar?\n" +
+                 "Para voltar a essa tela precisará relogar novamente.",
+                 "Confirmar Exclusão",
+                 MessageBoxButtons.YesNo,
+                 MessageBoxIcon.Warning,
+                 MessageBoxDefaultButton.Button2);
+
+            if (result == DialogResult.Yes)
+            {
+                Form1 formLogin = new Form1();
+                formLogin.Show();
+                this.Hide();
+            }
         }
     }
 }

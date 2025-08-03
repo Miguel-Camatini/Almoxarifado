@@ -14,7 +14,6 @@ namespace Almoxarifado
             panel1.AutoScroll = true;
             this.WindowState = FormWindowState.Maximized;
 
-
             List<string> nomes = DatabaseHelper.ObterNomesSalas();
             foreach (string nome in nomes)
             {
@@ -58,8 +57,8 @@ namespace Almoxarifado
                         MessageBox.Show("Sala não encontrada.");
                         return;
                     }
-                    panel2.Controls.Clear();                                            //mudar futuramente(5)
-                    panel2.Controls.Add(new DashboardUC(nomeSala, localizacao, capacidade, 5, idSala));
+                    panel2.Controls.Clear();
+                    panel2.Controls.Add(new DashboardUC(nomeSala, localizacao, capacidade, idSala));
                 }
                 catch (Exception ex)
                 {
@@ -124,6 +123,24 @@ namespace Almoxarifado
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+                 "Deseja realmente deslogar?\n" +
+                 "Para voltar a essa tela precisará relogar novamente.",
+                 "Confirmar Exclusão",
+                 MessageBoxButtons.YesNo,
+                 MessageBoxIcon.Warning,
+                 MessageBoxDefaultButton.Button2);
+
+            if (result == DialogResult.Yes)
+            {
+                Form1 formLogin = new Form1();
+                formLogin.Show();
+                this.Hide();
+            }
         }
     }
 }

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Windows.Forms;
 using System;
+using Microsoft.EntityFrameworkCore.Update.Internal;
 
 namespace Almoxarifado
 {
@@ -112,7 +113,7 @@ namespace Almoxarifado
             {
                 if (!SalaExiste(txtNomeSala.Text))
                 {
-                    int id = addSalaAoBancoDeDados();
+                    int id = addSalaAoBancoDeDados(Usuario.idUsuario());
                     SalaCriada?.Invoke(txtNomeSala.Text);
                 }
                 else
@@ -164,7 +165,7 @@ namespace Almoxarifado
             return ValidarNome(nome) && ValidarNome(localizacao) && ValidarQuant(capacidade);
         }
 
-        private int addSalaAoBancoDeDados()
+        private int addSalaAoBancoDeDados(int IdCriador)
         {
             try
             {
@@ -179,8 +180,8 @@ namespace Almoxarifado
                         MostrarErro("conectar ao banco de dados", ex);
                         return -1;
                     }
-                    string query = @"INSERT INTO Salas (Nome, Localizacao, Capacidade) 
-                                     VALUES (@nome, @loc, @cap); SELECT LAST_INSERT_ID();";
+                    string query = @"INSERT INTO Salas (Nome, Localizacao, Capacidade, IdCriador) 
+                                     VALUES (@nome, @loc, @cap, @IdCriador); SELECT LAST_INSERT_ID();";
                     using (MySqlCommand command = new MySqlCommand(query, connection))
                     {
                         try
@@ -188,6 +189,7 @@ namespace Almoxarifado
                             command.Parameters.AddWithValue("@nome", txtNomeSala.Text);
                             command.Parameters.AddWithValue("@loc", txtLocSala.Text);
                             command.Parameters.AddWithValue("@cap", Convert.ToInt32(txtCapSala.Text));
+                            command.Parameters.AddWithValue("@IdCriador", IdCriador);
                             int idGerado = Convert.ToInt32(command.ExecuteScalar());
                             return idGerado;
                         }
